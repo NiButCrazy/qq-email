@@ -12,6 +12,7 @@ fn inject_scripts(window: &tauri::WebviewWindow<tauri::Wry>) {
     let script4 = include_str!("../injected/tray.js");
     let script5 = include_str!("../injected/nanoid.js");
     let script6 = include_str!("../injected/deeplink.js");
+    let script7 = include_str!("../injected/otp-detector.js");
 
     // 将通知音频编码为 base64 注入 JS，避免 IPC ACL 限制
     let wav_bytes = include_bytes!("../assets/Windows Notify Calendar.wav");
@@ -28,6 +29,7 @@ fn inject_scripts(window: &tauri::WebviewWindow<tauri::Wry>) {
     let _ = window.eval(script4);
     let _ = window.eval(script3);
     let _ = window.eval(script);
+    let _ = window.eval(script7);
     let _ = window.eval(script2);
     let _ = window.eval(script6);
 }
@@ -62,6 +64,7 @@ pub fn run() {
             let config = app.config();
             let main_window_config = &config.app.windows[0];
             let data_path = app.path().app_data_dir().unwrap();
+            
             // 修复自启动时工作目录错误导致找不到扩展文件的问题
             // 使用 current_exe 而非 current_dir，因为自启动时工作目录可能是 System32
             let exe_dir = std::env::current_exe()

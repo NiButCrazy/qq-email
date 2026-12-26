@@ -28,6 +28,14 @@ listen('notify-activated', (event) => {
 window.QQ_notification = async ( title, text, callback=()=>{} )=>{
   const id = nanoid()
   notifyCallbackMap[id] = callback
+  const emailItem = document.querySelector('.ui-float-scroll-body .mail-list-page-item');
+  const emailText = emailItem.querySelector('.mail-digest').textContent;
+
+  const code = extractOTP(emailText)
+  if (code) {
+    text+= ` - Passcode: ${code}`;
+    console.log('提取到验证码: ', code)
+  }
   const result = await invoke('plugin:qqmail|notification', { 
     title: title,
     text: text,
