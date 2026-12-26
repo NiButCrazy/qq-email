@@ -3,7 +3,7 @@
   "identifier": "default",
   "description": "Capability for the main window",
   "windows": ["main"],
-  "remote": {"urls": ["https://wx.mail.qq.com/**"]},
+  "remote": { "urls": ["https://wx.mail.qq.com/**", "https://res.wx.qq.com/**"] },
   "permissions": [
     "core:default",
     "core:event:default",

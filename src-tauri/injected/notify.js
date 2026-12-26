@@ -32,7 +32,8 @@ window.QQ_notification = async ( title, text, callback=()=>{} )=>{
   const emailText = emailItem.querySelector('.mail-digest').textContent;
 
   const code = extractOTP(emailText)
-  if (code) {
+  const code2 = extractOTP(text)
+  if (!code2 && code) {
     text+= ` - Passcode: ${code}`;
     console.log('提取到验证码: ', code)
   }
@@ -41,6 +42,7 @@ window.QQ_notification = async ( title, text, callback=()=>{} )=>{
     text: text,
     id: id
   });
+
 }
 
 

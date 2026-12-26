@@ -6,6 +6,7 @@
   const TITLEBAR_H = 32;
   const INVOKE = window.__TAURI_INTERNALS__?.invoke;
   if (!INVOKE) return;
+  
 
   // 开启自动深色模式
   DarkReader.auto({
