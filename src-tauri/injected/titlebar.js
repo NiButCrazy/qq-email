@@ -90,6 +90,7 @@
       INVOKE('plugin:window|close')
     }else{
       INVOKE('plugin:window|hide')
+      location.hash = ""
     }
     
     closeBtn.classList.add('blur');

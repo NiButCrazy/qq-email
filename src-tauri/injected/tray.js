@@ -167,8 +167,13 @@
         appTray.setIcon('assets/tray' + (isDark ? '-dark':'') + '.png')
         break;
       case 'open':
-        const menuActive = document.querySelector('.frame-sidebar-menu.sidebar-menu-active');
+        const menuActive = document.querySelector('.frame-sidebar-menu');
         const totalNum = menuActive.querySelector('.sidebar-menu-total')
+        if (!totalNum) {
+          appTray.setTooltip('QQ 邮箱')
+          appTray.setIcon('assets/tray' + (isDark ? '-dark':'') + '.png')
+          break
+        }
         const emailNum = totalNum
           ? ('totalNum', parseInt(totalNum.innerText) + 1) : 1
         appTray.setTooltip(`${emailNum} 封未读邮件`)
